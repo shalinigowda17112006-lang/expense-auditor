@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13253f"><title>Corporate Expense Anomaly Auditor · LedgerLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"><a class="brand" href="#overview"><span class="brand-mark">L</span><span class="brand-name">Ledger<span>Lens</span><small>EXPENSE INTELLIGENCE</small></span></a>
+    <button class="org-switch"><span class="org-avatar">W</span><span><b>Expense workspace</b><small>PostgreSQL-backed</small></span><span class="chevron">⌄</span></button>
+    <div class="nav-label">WORKSPACE</div><nav id="nav">
+      <a href="#overview" data-page="overview" class="active"><i>▦</i>Overview</a><a href="#transactions" data-page="transactions"><i>▤</i>Expense transactions</a><a href="#upload" data-page="upload"><i>⇧</i>Upload dataset</a><a href="#anomalies" data-page="anomalies"><i>⌁</i>Anomaly detection</a><a href="#duplicates" data-page="duplicates"><i>⧉</i>Duplicate claims</a><a href="#policies" data-page="policies"><i>⊙</i>Policy violations</a><a href="#employees" data-page="employees"><i>♙</i>Employee insights</a><a href="#reports" data-page="reports"><i>▥</i>Analytics & reports</a><a href="#alerts" data-page="alerts"><i>♧</i>Alerts<span id="alert-badge" class="nav-badge">0</span></a>
+    </nav><div class="nav-label secondary-label">PREFERENCES</div><nav><a href="#settings" data-page="settings"><i>⚙</i>Settings</a></nav>
+    <div class="sidebar-bottom"><div class="secure-icon">✓</div><div><b>Persistent workspace</b><small>Stored in PostgreSQL</small></div></div>
+  </aside>
+  <main class="main-area"><header class="topbar"><button class="icon-btn mobile-menu" id="mobile-menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div><div class="top-actions"><label class="search-wrap"><span>⌕</span><input id="global-search" placeholder="Search transactions…"><kbd>⌘ K</kbd></label><button class="icon-btn notification-btn" id="notification-btn" aria-label="Notifications">♧<span class="notification-dot"></span></button><span class="top-divider"></span><button class="profile"><span class="profile-avatar">AU</span><span class="profile-name"><b>Auditor</b><small>Review workspace</small></span><span class="chevron">⌄</span></button></div></header>
+  <div class="content" id="content"></div><footer class="footer"><span>LedgerLens <span class="footer-dot">·</span> Corporate expense intelligence</span><span id="footer-status">All changes saved</span></footer></main>
+</div><div id="toast" class="toast"></div><div id="modal-root"></div><input type="file" id="file-input" accept=".csv,.xlsx,.xls" hidden>
+<button id="assistant-toggle" class="assistant-toggle" aria-label="Open LedgerLens AI Assistant" aria-expanded="false"><span>✦</span></button>
+<section id="assistant-panel" class="assistant-panel" aria-label="LedgerLens AI Assistant" hidden>
+  <header class="assistant-header"><div class="assistant-mark">✦</div><div><b>LedgerLens AI Assistant</b><small>Grounded in your current workspace</small></div><button id="assistant-clear" title="Clear conversation" aria-label="Clear conversation">↺</button><button id="assistant-close" title="Close assistant" aria-label="Close assistant">×</button></header>
+  <div id="assistant-messages" class="assistant-messages" aria-live="polite"></div>
+  <div id="assistant-suggestions" class="assistant-suggestions"><button>Summarise my expenses</button><button>Show suspicious transactions</button><button>Explain the highest-risk transaction</button><button>Identify unusual spending patterns</button><button>Generate an audit summary</button></div>
+  <form id="assistant-form" class="assistant-form"><textarea id="assistant-input" rows="1" maxlength="2000" placeholder="Ask about your expenses…" aria-label="Message LedgerLens AI"></textarea><button id="assistant-send" type="submit" aria-label="Send message">↑</button><small>AI summaries support human review; anomalies are not proof of fraud.</small></form>
+</section>
+<script src="app.js"></script></body></html>
